@@ -1,0 +1,60 @@
+{
+  "categories": [
+    {
+      "id": "1",
+      "name": "Casual"
+    },
+    {
+      "id": "2",
+      "name": "Formal"
+    },
+    {
+      "id": "3",
+      "name": "Party"
+    },
+    {
+      "id": "4",
+      "name": "Gym"
+    }
+  ],
+  "products": [
+    {
+      "name": "One Life Graphic T-shirt",
+      "image": "assets/image/aobe1.png",
+      "price": 100,
+      "description": "Áo thun vải cotton thoáng mát, họa tiết in nổi sắc nét.",
+      "categoryId": 1,
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "name": "Áo sơ mi",
+      "image": "assets/image/aobe1.png",
+      "price": 2000000,
+      "description": "Áo sơ mi cao cấp",
+      "categoryId": 2,
+      "rating": 4,
+      "originalPrice": 2200000,
+      "discount": 10
+    },
+    {
+      "id": "3",
+      "name": "Áo sơ mi cao cấp",
+      "image": "assets/image/aobe1.png",
+      "price": 10000000,
+      "description": "Sản phẩm chất lượng cao",
+      "categoryId": 2,
+      "rating": 5,
+      "originalPrice": 12000000,
+      "discount": 15
+    },
+    {
+      "name": "ao dep",
+      "image": "assets/image/aobe1.png",
+      "price": 233,
+      "description": "ko co",
+      "categoryId": "4",
+      "id": "8a93"
+    }
+  ]
+}

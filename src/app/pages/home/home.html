@@ -1,0 +1,269 @@
+<section class="bg-[#F2F0F1] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center relative pt-8 md:pt-0">
+
+    <div class="w-full md:w-1/2 pt-4 md:pt-20 pb-6 md:pb-20 z-10">
+      <h2
+        class="text-4xl sm:text-5xl md:text-[64px] font-black leading-[1.1] mb-5 md:mb-8 uppercase tracking-tighter text-black">
+        FIND CLOTHES <br class="hidden md:block" />
+        THAT MATCHES <br class="hidden md:block" />
+        YOUR STYLE
+      </h2>
+
+      <p class="text-gray-500 text-sm md:text-base mb-6 md:mb-8 max-w-[540px] leading-relaxed">
+        Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and
+        cater to your sense of style.
+      </p>
+
+      <button
+        class="w-full md:w-auto bg-black text-white px-14 py-4 rounded-full font-medium hover:bg-gray-800 transition-all duration-300">
+        Shop Now
+      </button>
+
+      <div
+        class="flex flex-wrap md:flex-nowrap gap-x-6 gap-y-4 md:gap-12 mt-8 md:mt-12 justify-center md:justify-start">
+        <div class="border-r border-gray-200 pr-6 md:pr-12">
+          <h3 class="text-2xl md:text-4xl font-bold text-black">200+</h3>
+          <p class="text-gray-500 text-xs md:text-sm">International Brands</p>
+        </div>
+        <div class="md:border-r border-gray-200 md:pr-12">
+          <h3 class="text-2xl md:text-4xl font-bold text-black">2,000+</h3>
+          <p class="text-gray-500 text-xs md:text-sm">High-Quality Products</p>
+        </div>
+        <div class="w-full sm:w-auto text-center md:text-left mt-2 sm:mt-0">
+          <h3 class="text-2xl md:text-4xl font-bold text-black">30,000+</h3>
+          <p class="text-gray-500 text-xs md:text-sm">Happy Customers</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full md:w-1/2 relative flex items-end justify-center md:justify-end mt-10 md:mt-0">
+
+      <div class="absolute top-0 right-4 md:top-10 md:right-0 animate-pulse z-20">
+        <svg width="104" height="104" viewBox="0 0 56 56" fill="none" class="w-12 h-12 md:w-[104px] md:h-[104px]">
+          <path d="M28 0L31.3964 24.6036L56 28L31.3964 31.3964L28 56L24.6036 31.3964L0 28L24.6036 24.6036L28 0Z"
+            fill="black" />
+        </svg>
+      </div>
+
+      <div class="absolute top-[35%] left-4 md:left-10 animate-bounce transition-all duration-1000 z-20">
+        <svg width="56" height="56" viewBox="0 0 32 32" fill="none" class="w-8 h-8 md:w-14 md:h-14">
+          <path d="M16 0L17.9408 14.0592L32 16L17.9408 17.9408L16 32L14.0592 17.9408L0 16L14.0592 14.0592L16 0Z"
+            fill="black" />
+        </svg>
+      </div>
+
+      <img src="/images/banner.jpg" alt="Hero Banner"
+        class="w-full h-[400px] sm:h-[450px] md:h-[600px] object-cover object-right-top z-10">
+
+    </div>
+
+  </div>
+</section>
+
+<section class="bg-black py-8">
+  <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap justify-center md:justify-between items-center gap-6 md:gap-8 opacity-80">
+      <span class="text-white text-2xl md:text-4xl font-serif tracking-widest uppercase">Versace</span>
+      <span class="text-white text-3xl md:text-5xl font-bold uppercase tracking-tight">Zara</span>
+      <span class="text-white text-2xl md:text-4xl font-serif uppercase tracking-widest">Gucci</span>
+      <span class="text-white text-2xl md:text-4xl font-bold uppercase tracking-widest">Prada</span>
+      <span class="text-white text-xl md:text-3xl font-sans uppercase">Calvin Klein</span>
+    </div>
+  </div>
+</section>
+<div class="max-w-[1240px] mx-auto px-4">
+  <div class="border-t border-gray-200"></div>
+</div>
+<section class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+  <h2 class="text-3xl md:text-5xl font-extrabold text-black text-center uppercase tracking-tighter mb-10 md:mb-14">
+    New Arrivals
+  </h2>
+  <p *ngIf="errorMessage" class="text-center text-red-500 mb-6">{{ errorMessage }}</p>
+  <p *ngIf="!errorMessage && newArrivals.length === 0" class="text-center text-gray-500 mb-6">Chua co san pham</p>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+    <div *ngFor="let product of newArrivals">
+      <app-product-card [id]="product.id" [image]=" product.image" [name]="product.name" [price]="product.price"
+        [rating]="product.rating || 4.5" [originalPrice]="product.originalPrice" [discount]="product.discount">
+      </app-product-card>
+    </div>
+  </div>
+  <div class="mt-8 flex justify-center border-b border-gray-200 pb-12">
+    <button
+      class="w-full md:w-auto px-16 py-3.5 rounded-full border border-gray-300 text-black font-medium hover:bg-gray-50 transition-colors">
+      view all
+    </button>
+  </div>
+</section>
+<section class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+  <h2 class="text-3xl md:text-5xl font-extrabold text-black text-center uppercase tracking-tighter mb-10 md:mb-14">
+    Top Selling
+  </h2>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+    <div *ngFor="let product of topSelling">
+      <app-product-card [id]="product.id" [image]=" product.image" [name]="product.name" [price]="product.price"
+        [rating]="product.rating || 4.5" [originalPrice]="product.originalPrice" [discount]="product.discount">
+      </app-product-card>
+    </div>
+  </div>
+  <div class="mt-8 flex justify-center border-b border-gray-200 pb-12">
+    <button
+      class="w-full md:w-auto px-16 py-3.5 rounded-full border border-gray-300 text-black font-medium hover:bg-gray-50 transition-colors">
+      view all
+    </button>
+  </div>
+</section>
+<section class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+  <div class="bg-[#F0F0F0] rounded-[20px] md:rounded-[40px] px-6 py-10 md:p-16">
+    <h2 class="text-3xl md:text-5xl font-extrabold text-black text-center uppercase tracking-tighter mb-8 md:mb-14">
+      Browse by dress style
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+
+      <a [routerLink]="['/shop/category', categories[0]?.id || 1]"
+        class="relative h-[190px] md:h-[290px] rounded-[20px] bg-white overflow-hidden md:col-span-1 cursor-pointer group">
+        <img src="/images/casual.png" alt="Casual"
+          class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+        <span class="absolute top-4 left-6 md:top-6 md:left-8 text-2xl md:text-3xl font-bold text-black">{{ categories[0]?.name || 'Casual' }}</span>
+      </a>
+
+      <a [routerLink]="['/shop/category', categories[1]?.id || 2]"
+        class="relative h-[190px] md:h-[290px] rounded-[20px] bg-white overflow-hidden md:col-span-2 cursor-pointer group">
+        <img src="/images/formal.png" alt="Formal"
+          class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+        <span class="absolute top-4 left-6 md:top-6 md:left-8 text-2xl md:text-3xl font-bold text-black">{{ categories[1]?.name || 'Formal' }}</span>
+      </a>
+
+      <a [routerLink]="['/shop/category', categories[2]?.id || 3]"
+        class="relative h-[190px] md:h-[290px] rounded-[20px] bg-white overflow-hidden md:col-span-2 cursor-pointer group">
+        <img src="/images/party.png" alt="Party"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+        <span class="absolute top-4 left-6 md:top-6 md:left-8 text-2xl md:text-3xl font-bold text-black">{{ categories[2]?.name || 'Party' }}</span>
+      </a>
+
+      <a [routerLink]="['/shop/category', categories[3]?.id || 4]"
+        class="relative h-[190px] md:h-[290px] rounded-[20px] bg-white overflow-hidden md:col-span-1 cursor-pointer group">
+        <img src="/images/gym.png" alt="Gym"
+          class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+        <span class="absolute top-4 left-6 md:top-6 md:left-8 text-2xl md:text-3xl font-bold text-black">{{ categories[3]?.name || 'Gym' }}</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-20 mb-20">
+  <div class="flex items-end justify-between mb-8 md:mb-10">
+    <h2
+      class="text-3xl md:text-5xl font-extrabold text-black uppercase tracking-tighter w-full md:w-auto text-center md:text-left">
+      Our Happy Customers
+    </h2>
+    <div class="hidden md:flex gap-4">
+      <button class="w-6 h-6 text-black hover:text-gray-500 transition"><svg xmlns="http://www.w3.org/2000/svg"
+          fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg></button>
+      <button class="w-6 h-6 text-black hover:text-gray-500 transition"><svg xmlns="http://www.w3.org/2000/svg"
+          fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg></button>
+    </div>
+  </div>
+
+  <div class="flex gap-4 md:gap-6 overflow-x-auto pb-4 snap-x snap-mandatory hide-scroll">
+
+    <div class="min-w-[320px] md:min-w-[400px] border border-gray-200 rounded-[20px] p-6 md:p-8 snap-center">
+      <div class="flex text-[#FFC633] gap-1 mb-3 md:mb-4">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+      </div>
+      <div class="flex items-center gap-2 mb-3">
+        <h4 class="font-bold text-black text-lg md:text-xl">Sarah M.</h4>
+        <svg class="text-[#01AB31] w-5 h-5 bg-[#01AB31] rounded-full text-white p-1" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <p class="text-gray-500 text-sm md:text-base leading-relaxed">
+        "I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant
+        dresses, every piece I've bought has exceeded my expectations."
+      </p>
+    </div>
+
+    <div class="min-w-[320px] md:min-w-[400px] border border-gray-200 rounded-[20px] p-6 md:p-8 snap-center">
+      <div class="flex text-[#FFC633] gap-1 mb-3 md:mb-4">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+      </div>
+      <div class="flex items-center gap-2 mb-3">
+        <h4 class="font-bold text-black text-lg md:text-xl">Alex K.</h4>
+        <svg class="text-[#01AB31] w-5 h-5 bg-[#01AB31] rounded-full text-white p-1" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <p class="text-gray-500 text-sm md:text-base leading-relaxed">
+        "Finding clothes that align with my personal style used to be a challenge until I discovered Shop.co. The range
+        of options they offer is truly remarkable, catering to a variety of tastes."
+      </p>
+    </div>
+
+    <div class="min-w-[320px] md:min-w-[400px] border border-gray-200 rounded-[20px] p-6 md:p-8 snap-center">
+      <div class="flex text-[#FFC633] gap-1 mb-3 md:mb-4">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+      </div>
+      <div class="flex items-center gap-2 mb-3">
+        <h4 class="font-bold text-black text-lg md:text-xl">James L.</h4>
+        <svg class="text-[#01AB31] w-5 h-5 bg-[#01AB31] rounded-full text-white p-1" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <p class="text-gray-500 text-sm md:text-base leading-relaxed">
+        "As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Shop.co.
+        The selection of clothes is not only diverse but also on-point with the latest trends."
+      </p>
+    </div>
+
+  </div>
+</section>

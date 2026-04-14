@@ -1,0 +1,98 @@
+<div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <nav class="flex items-center text-gray-500 text-sm md:text-base">
+        <a routerLink="/" class="hover:text-black">Home</a>
+        <span class="mx-2">,</span>
+        <a routerLink="/shop" class="hover:text-black">Shop</a>
+        <span class="mx-2">,</span>
+        <a routerLink="/shop" class="hover:text-black">Men</a>
+        <span class="mx-2">,</span>
+        <span class="text-black font-medium truncate">
+            {{ product?.name }}
+        </span>
+    </nav>
+</div>
+
+<section class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <p *ngIf="errorMessage" class="text-center text-red-500 mb-6">{{ errorMessage }}</p>
+
+    <p *ngIf="successMessage" class="text-center text-green-600 mb-6">{{ successMessage }}</p>
+
+    <p *ngIf="!errorMessage && !product" class="text-center text-gray-500 mb-6">Dang tai san pham...</p>
+
+    <div class="flex flex-col md:flex-row gap-8 lg:gap-12">
+
+        <!-- IMAGE -->
+        <div class="w-full lg:w-1/2 flex flex-col-reverse lg:flex-row gap-4">
+            <div class="flex flex-row lg:flex-col gap-4">
+                <img [src]="product?.image"
+                    class="w-1/3 lg:w-full rounded-xl opacity-70 hover:opacity-100 cursor-pointer">
+            </div>
+
+            <div class="w-full flex-1 bg-[#F0EEED] rounded-[20px] overflow-hidden">
+                <img [src]="product?.image"
+                    class="w-full h-[350px] lg:h-[530px] object-cover hover:scale-105 transition">
+            </div>
+        </div>
+
+        <!-- INFO -->
+        <div class="w-full md:w-1/2">
+
+            <h1 class="text-3xl md:text-4xl font-black uppercase mb-4">
+                {{ product?.name }}
+            </h1>
+
+            <!-- RATING -->
+            <div class="flex items-center gap-2 mb-4">
+                <span class="text-yellow-400">&#9733;</span>
+                <span>{{ product?.rating || 4.5 }}/5</span>
+            </div>
+
+            <!-- PRICE -->
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-2xl font-bold">${{ product?.price }}</span>
+
+                <span *ngIf="product?.originalPrice" class="text-gray-400 line-through">
+                    ${{ product?.originalPrice }}
+                </span>
+
+                <span *ngIf="product?.discount" class="text-red-500">
+                    -{{ product?.discount }}%
+                </span>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <p class="text-gray-500 mb-8">
+                {{ product?.description }}
+            </p>
+
+            <!-- QUANTITY -->
+            <div class="flex gap-4">
+                <div class="flex items-center bg-gray-100 rounded-full px-4">
+                    <button (click)="decreaseQuantity()" class="px-2">-</button>
+                    <span class="px-2">{{ quantity }}</span>
+                    <button (click)="increaseQuantity()" class="px-2">+</button>
+                </div>
+
+                <button (click)="addToCart()" class="flex-1 bg-black text-white rounded-full py-3">
+                    Add to cart
+                </button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- RELATED -->
+<section class="max-w-[1240px] mx-auto px-4 py-12">
+    <h2 class="text-3xl font-bold text-center mb-10">
+        You might also like
+    </h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        @for (product of relatedProducts; track product.id || product.name) {
+        <app-product-card [id]="product.id" [image]="product.image" [name]="product.name" [rating]="product.rating || 4.5"
+            [price]="product.price" [originalPrice]="product.originalPrice" [discount]="product.discount">
+        </app-product-card>
+        }
+    </div>
+</section>
